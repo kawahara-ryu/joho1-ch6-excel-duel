@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エクセル猫の電脳決闘｜KOF×GG 表計算格闘バトル</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 固定トップバー -->
+    <header class="top-bar">
+        <div class="brand-area">
+            <span class="brand-icon">🥊</span>
+            <span class="brand-title">エクセル猫の電脳決闘</span>
+            <span class="brand-chip">情報I 第6章 // ARCADE VS</span>
+        </div>
+        <div class="top-actions">
+            <button type="button" class="util-btn" id="btn-home" title="タイトル画面へ戻る">🏠 表紙</button>
+            <button type="button" class="util-btn" id="btn-guide" title="表計算＆グラフ虎の巻を開く">📖 虎の巻</button>
+            <button type="button" class="util-btn" id="btn-bgm" aria-pressed="false" title="格闘チップチューンBGMのON/OFF（初期OFF）">🎵 BGM: OFF</button>
+            <button type="button" class="util-btn active" id="btn-se" aria-pressed="true" title="効果音のON/OFF">🔊 効果音: ON</button>
+        </div>
+    </header>
+
+    <!-- 必殺技カットイン・コールアウト（クリック透過） -->
+    <div id="fg-callout" class="fg-callout" aria-live="polite" aria-hidden="true">
+        <div class="fg-callout-inner" id="fg-callout-inner">
+            <span class="fg-callout-kicker" id="fg-callout-kicker">OVERDRIVE!!</span>
+            <span class="fg-callout-text" id="fg-callout-text">$B$6 ABSOLUTE LOCK!!</span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         SCREEN 1: タイトル画面（アーケード対戦格闘 attract 画面）
+         ============================================================ -->
+    <main id="screen-title" class="screen active">
+        <div class="title-card arcade-cabinet-card">
+            <div class="arcade-marquee">
+                <span class="marquee-tag">1P VS CPU // 情報I 第6章</span>
+                <span class="marquee-credit">CREDIT 99 // FREE PLAY</span>
+            </div>
+            <h1 class="game-title">⚔️ エクセル猫の電脳決闘</h1>
+            <p class="game-subtitle">THE KING OF SPREADSHEETS '98 〜数式必殺技でバグ魔王をK.O.せよ〜</p>
+
+            <div class="title-split">
+                <div class="hero-frame">
+                    <img src="./hero_duel.jpg" class="hero-img" alt="脱力ハッカー猫＆徹夜ハムスター vs ふてぶてしいバグ魔王">
+                    <span class="vs-corner-badge">VS</span>
+                </div>
+
+                <div class="title-info-col">
+                    <div class="intro-duel-box">
+                        <span class="intro-speaker">👿 CPU バグ魔王</span>
+                        <p class="intro-line">「街のシートから <code>&#36;</code> を全部ぶっこ抜いたぞ！相対参照のままオートフィルしてエラー爆発しな！」</p>
+                        <p class="intro-line hero-reply">🐱 1P ハッカー猫：「めんどくさいニャ…超必殺技でK.O.してコタツで14時間寝るニャ…」</p>
+                    </div>
+
+                    <div class="stage-preview-row" aria-label="全5ラウンド構成">
+                        <span class="stage-pill-mini">R1 演算子(:vs,)</span>
+                        <span class="stage-pill-mini">R2 絶対・複合参照</span>
+                        <span class="stage-pill-mini">R3 関数＆ROUND罠</span>
+                        <span class="stage-pill-mini">R4 フェイクグラフ粉砕</span>
+                        <span class="stage-pill-mini">FINAL 8問決戦</span>
+                    </div>
+
+                    <div class="title-cta-row">
+                        <button type="button" class="btn-cyber lego-pulse-guide" id="btn-start-game">🔥 PRESS START // 電脳決闘へ！</button>
+                        <button type="button" class="btn-ghost" id="btn-title-guide">📖 コマンド技表（虎の巻）</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         SCREEN 2: バトルアリーナ画面（KOF '98 × ギルティギア風 HUD）
+         ============================================================ -->
+    <main id="screen-game" class="screen">
+        <div class="arena-shell">
+            <!-- KOF '98 × ギルティギア 最上部フル幅 左右対称VS体力バー -->
+            <section class="fg-hud-stage" id="vs-card" aria-label="対戦ステータスHUD">
+                <div class="fg-hud-top">
+                    <!-- 1P ハッカー猫 -->
+                    <div class="fg-fighter fg-p1" id="hero-row">
+                        <div class="fg-portrait-wrap p1">
+                            <img src="./fighter_hacker.jpg" id="hero-avatar" class="fg-portrait" alt="1P ハッカー猫と徹夜ハムスター">
+                            <span class="fg-side-tag p1">1P</span>
+                        </div>
+                        <div class="fg-gauge-col">
+                            <div class="fg-name-bar">
+                                <span class="fg-name">🐱 ハッカー猫</span>
+                                <span class="fg-hp-num" id="hero-hp-text">HP 100/100</span>
+                            </div>
+                            <div class="fg-hp-track p1">
+                                <div class="fg-hp-fill p1" id="hero-hp-bar" style="width:100%"></div>
+                            </div>
+                            <div class="fg-sub-meta">
+                                <span class="fg-status-chip" id="stage-short-lbl">ROUND 1/5</span>
+                                <span class="fg-win-lamps" id="win-lamps" aria-label="突破ラウンドランプ">
+                                    <i class="win-lamp" data-lamp="1"></i>
+                                    <i class="win-lamp" data-lamp="2"></i>
+                                    <i class="win-lamp" data-lamp="3"></i>
+                                    <i class="win-lamp" data-lamp="4"></i>
+                                    <i class="win-lamp" data-lamp="5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 中央 K.O. / ROUND ボックス -->
+                    <div class="fg-center-box">
+                        <div class="fg-ko-badge">K.O.</div>
+                        <div class="fg-round-timer" id="fg-round-num">R1</div>
+                        <div class="fg-score-mini"><strong id="score-text">0</strong> PT</div>
+                    </div>
+
+                    <!-- CPU バグ魔王 -->
+                    <div class="fg-fighter fg-p2" id="boss-row">
+                        <div class="fg-gauge-col">
+                            <div class="fg-name-bar p2">
+                                <span class="fg-hp-num" id="boss-hp-text">HP 100/100</span>
+                                <span class="fg-name">バグ魔王 👿</span>
+                            </div>
+                            <div class="fg-hp-track p2">
+                                <div class="fg-hp-fill p2" id="boss-hp-bar" style="width:100%"></div>
+                            </div>
+                            <div class="fg-sub-meta p2">
+                                <span class="fg-boss-taunt" id="boss-status-lbl">ふてぶてしく腕組み中</span>
+                            </div>
+                        </div>
+                        <div class="fg-portrait-wrap p2">
+                            <img src="./fighter_maou.jpg" id="boss-avatar" class="fg-portrait" alt="CPU バグ魔王">
+                            <span class="fg-side-tag p2">BOSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TENSION / MAX POWER ＆ ステージ進捗バー -->
+                <div class="fg-hud-bottom">
+                    <div class="fg-tension-wrap">
+                        <span class="fg-tension-label" id="tension-label">⚡ TENSION</span>
+                        <div class="fg-tension-track" aria-label="テンションコンボゲージ">
+                            <div class="fg-tension-fill" id="tension-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud-pill combo" id="combo-pill">0 HITS</span>
+                    </div>
+                    <div class="step-pills" id="step-pills" role="list">
+                        <span class="step-pill" data-step="1">R1 演算子</span>
+                        <span class="step-pill" data-step="2">R2 参照</span>
+                        <span class="step-pill" data-step="3">R3 関数</span>
+                        <span class="step-pill" data-step="4">R4 グラフ</span>
+                        <span class="step-pill" data-step="5">FINAL 試験</span>
+                    </div>
+                </div>
+                <div class="progress-track" aria-label="全体の進捗">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+            </section>
+
+            <!-- 2カラム：左 実況＆コマンド技表 / 右 電脳スプレッドシートバトル盤面 -->
+            <div class="duel-grid">
+                <aside class="battle-col">
+                    <div class="battle-speech-card">
+                        <div class="speech-card-head">🎙️ LIVE COMMENTARY</div>
+                        <div class="battle-speech" id="scenario-msg">
+                            決闘開始ニャ！正しい演算子と範囲記号をはめて障壁を突破するニャ！
+                        </div>
+                    </div>
+
+                    <div class="cmd-list-card" aria-label="このラウンドの必殺コマンド表">
+                        <div class="cmd-list-head">🕹️ COMMAND LIST（必殺技メモ）</div>
+                        <div class="cmd-list-body" id="command-list-body">
+                            ・掛け算 <code>*</code> ／ 割り算 <code>/</code><br>
+                            ・等しくない <code>&lt;&gt;</code> ／ 以上 <code>&gt;=</code><br>
+                            ・<code>:</code>＝連続全セル ／ <code>,</code>＝個別指定
+                        </div>
+                    </div>
+
+                    <div class="hamster-mutter">
+                        <span class="hamster-tag" id="hamster-tag">🐹 徹夜ハムスター助手（セコンド）</span>
+                        <p class="hamster-text" id="hamster-text">「ほっぺにB2セル詰めすぎて眠いハム…コロンとカンマ間違えるなハム…」</p>
+                    </div>
+
+                    <div class="console-log">
+                        <div class="console-head">📟 EXCEL-DUEL // COMBAT LOG</div>
+                        <div class="console-body" id="log-text">&gt; 電脳アリーナ接続完了。コマンド待機中…</div>
+                    </div>
+                </aside>
+
+                <section class="console-col" id="console-panel">
+                    <div class="stage-head">
+                        <h2 class="stage-title" id="phase-title">ステージ1：演算子＆範囲記号の障壁</h2>
+                        <span class="stage-sub" id="phase-sub">半角記号と「:」vs「,」を見極めろ！</span>
+                    </div>
+                    <div id="work-area" class="work-area"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         SCREEN 3: クリア画面（VICTORY / DESTROYED!!）
+         ============================================================ -->
+    <main id="screen-clear" class="screen">
+        <div class="clear-card arcade-cabinet-card">
+            <div class="arcade-marquee">
+                <span class="marquee-tag">💥 DESTROYED!! // K.O. VICTORY</span>
+                <span class="marquee-credit">1P WINNER : HACKER CAT</span>
+            </div>
+            <h2 class="game-title">🏆 バグ魔王を完全K.O.撃破！</h2>
+            <p class="game-subtitle" id="clear-sub-badge">表計算とグラフ読解のマスターへ到達！</p>
+
+            <div class="hero-frame">
+                <img src="./clear_duel.jpg" class="hero-img" alt="勝利してお茶を飲むハッカー猫とハムスター、後ろでふてくされるバグ魔王">
+            </div>
+
+            <div class="result-grid">
+                <div class="rank-box">
+                    <div class="rank-kicker">ARCADE RANK</div>
+                    <div class="rank-letter" id="rank-display">S</div>
+                    <div id="stars-display" style="font-size:1.08rem;">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-big" id="score-final">0 pt</div>
+                    <p id="clear-comment" style="margin:0; font-size:0.9rem; font-weight:800;">「ふっ、やっと定時だニャ…コタツで14時間寝るニャ…」</p>
+                    <div class="phase-stars-row" id="phase-star-list"></div>
+                </div>
+            </div>
+
+            <!-- 最終試験の振り返り＆誤答だけ再特訓 -->
+            <div class="review-box">
+                <div id="review-status-text" style="font-size:0.94rem; font-weight:900; margin-bottom:8px;">最終試験：8/8問 正解！</div>
+                <div class="action-bar-row">
+                    <button type="button" class="btn-pink" id="btn-retry-wrong" style="display:none;">🔥 間違えた問題だけ再特訓する！</button>
+                    <button type="button" class="btn-ghost" id="btn-open-review">📋 最終試験の全解説を見る</button>
+                </div>
+            </div>
+
+            <!-- Google Classroom 提出用あいことば（既存文言を厳守維持！） -->
+            <div class="passcode-card">
+                <div style="font-size:0.84rem; font-weight:900; color:#FDE047;">📩 Google Classroom 提出用「あいことば」</div>
+                <div class="passcode-row">
+                    <div class="passcode-val" id="keyword-val">絶対参照を付け忘れて宇宙まで吹っ飛んだ数式</div>
+                    <button type="button" class="btn-copy" id="btn-copy-keyword">📋 コピー</button>
+                </div>
+            </div>
+
+            <div class="action-bar-row">
+                <button type="button" class="btn-cyber" id="btn-replay-all">🔄 もう一度決闘する</button>
+                <button type="button" class="btn-ghost" id="btn-clear-home">🏠 表紙へ戻る</button>
+            </div>
+            <p class="credit-line">BGM / 効果音：Web Audio API 合成（BGM初期OFF）</p>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         モーダル1: ステージ突破・結果オーバーレイ
+         ============================================================ -->
+    <div id="event-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="event-title">
+        <div class="modal-dialog">
+            <h3 class="modal-title" id="event-title">⚡ ROUND CLEAR!!</h3>
+            <div class="modal-body" id="event-msg" style="margin-top:10px;"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-cyber" id="event-btn">次のラウンドへ ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         モーダル2: 表計算＆グラフ 虎の巻（教科書p.158-163）
+         ============================================================ -->
+    <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+        <div class="modal-dialog wide">
+            <div class="modal-head">
+                <h3 class="modal-title" id="guide-title">📖 表計算＆印象操作グラフ コマンド虎の巻</h3>
+                <button type="button" class="modal-close" id="btn-close-guide" aria-label="閉じる">✖</button>
+            </div>
+            <div class="modal-body guide-grid">
+                <div class="guide-card">
+                    <h4>① 演算子 ＆ 範囲記号（<code>:</code> vs <code>,</code>）</h4>
+                    <ul>
+                        <li>式は必ず半角 <code>=</code> から！ 掛け算は <code>*</code>、割り算は <code>/</code>。</li>
+                        <li>比較演算子：等しくない <code>&lt;&gt;</code>、以上 <code>&gt;=</code>、以下 <code>&lt;=</code>（不等号が左！）。</li>
+                        <li><strong>⚠️ 罠</strong>：<code>SUM(B2:B6)</code> は B2〜B6 の<strong>全5セル</strong>、<code>SUM(B2,B6)</code> は B2 と B6 の<strong>2セルだけ</strong>！</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>② 相対参照・絶対参照・複合参照</h4>
+                    <ul>
+                        <li><strong>相対参照</strong>（<code>B2</code>）：コピーすると位置に合わせて自動でズレる。</li>
+                        <li><strong>絶対参照</strong>（<code>&#36;B&#36;6</code>）：行も列も固定。消費税率など1点参照に便利。</li>
+                        <li><strong>複合参照</strong>（<code>B&#36;6</code> / <code>&#36;A2</code>）：行か列の片方だけ固定。2次元表の縦横一括コピーは <code>=&#36;A2*B&#36;1</code>！</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>③ 基本統計関数・IF・ROUND</h4>
+                    <ul>
+                        <li><code>AVERAGE</code>（平均・外れ値に弱い）vs <code>MEDIAN</code>（中央値・外れ値に強い！）。</li>
+                        <li><code>COUNTIF(範囲, 条件)</code> で条件に合うセル数、<code>IF(条件, 真, 偽)</code> で分岐。</li>
+                        <li><strong>⚠️ 罠</strong>：表示形式の四捨五入は<strong>見た目だけ</strong>（中身は元の小数のまま）、<code>ROUND</code>関数は<strong>中身自体</strong>を丸める！</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <h4>④ 印象操作グラフ（3大トリック）</h4>
+                    <ul>
+                        <li><strong>縦軸の途中省略</strong>：0から始めず差を極端に大きく見せる罠。</li>
+                        <li><strong>斜め3D円グラフ</strong>：遠近感で手前の小さい項目を巨大に見せる罠。</li>
+                        <li><strong>面積誇張（絵グラフ）</strong>：値2倍なのに縦横2倍で面積4倍に見せる罠。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-cyber" id="btn-close-guide-foot">よし、決闘に戻る！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         モーダル3: 最終試験 全解説レビュー
+         ============================================================ -->
+    <div id="review-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="review-title">
+        <div class="modal-dialog wide">
+            <div class="modal-head">
+                <h3 class="modal-title" id="review-title">📋 最終試験 解説レビュー</h3>
+                <button type="button" class="modal-close" id="btn-close-review" aria-label="閉じる">✖</button>
+            </div>
+            <div class="modal-body" id="review-list"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-cyber" id="btn-close-review-foot">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
