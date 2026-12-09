@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./lego-base.css">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./lego-suite.css">
 </head>
 <body>
     <!-- 固定トップバー -->
@@ -19,6 +20,8 @@
             <span class="brand-chip">情報I 第6章 // ARCADE VS</span>
         </div>
         <div class="top-actions">
+            <button type="button" class="util-btn" id="btn-suite-mock" title="共通テスト実戦演習を開く">📋 共通テスト演習</button>
+            <button type="button" class="util-btn" id="btn-suite-hub" title="特訓＆推しハブを開く">🔥 特訓＆推し</button>
             <button type="button" class="util-btn" id="btn-home" title="タイトル画面へ戻る">🏠 表紙</button>
             <button type="button" class="util-btn" id="btn-guide" title="表計算＆グラフ虎の巻を開く">📖 虎の巻</button>
             <button type="button" class="util-btn" id="btn-bgm" aria-pressed="false" title="格闘チップチューンBGMのON/OFF（初期OFF）">🎵 BGM: OFF</button>
@@ -336,6 +339,9 @@
     </div>
 
     <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
     <script src="./main.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./suite_exam.js"></script>
 </body>
 </html>
